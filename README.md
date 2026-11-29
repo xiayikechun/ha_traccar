@@ -33,6 +33,8 @@
 - 🕒 **中国时区时间**：最后定位时间统一格式化为 `YYYY-MM-DD HH:MM:SS`（UTC+8）。
 - 📍 **按需逆地理编码**：通过服务 `ha_traccar.update_address` 主动向 Traccar 请求一次地址解析，避免持续调用。
 - 🟢 **在线状态判断**：优先根据最后定位时间（5 分钟内）判断在线，回退到设备 status 字段。
+- 🔥 **点火二进制传感器**：`binary_sensor.设备名_ignition`（device_class `power`），从 `ignition` / `engine_state` 判断发动机是否运转。
+- 🚦 **运动状态回退**：`motion` 缺失时依次回退到 `ignition` 与 `engine_state`，兼容服务端按点火切行程的配置。
 - 🧩 **配置界面**：支持 UI 配置流程，无需编辑 YAML。
 - 🔌 **动态属性传感器**：自动为设备上报的任意 `attributes` 字段创建传感器，常用字段默认启用。
 
@@ -123,7 +125,7 @@ custom_components/ha_traccar/
 ┌─────────────────────────────────────────────────────────────────┐
 │  实体平台                                                        │
 │  device_tracker  → 实时位置 + 丰富属性                           │
-│  binary_sensor   → 围栏存在性                                    │
+│  binary_sensor   → 围栏存在性 / 点火状态                          │
 │  sensor          → 围栏 / 里程 / 海拔 / 地址 / 动态属性           │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -226,9 +228,12 @@ Traccar 的 `position.attributes` 携带车辆数据，换算后输出：
 | `gaode_lat` / `gaode_lon` | 高德坐标（GCJ02） |
 | `time` | 最后定位时间（UTC+8 字符串） |
 
-### binary_sensor（每个设备一个）
+### binary_sensor（每个设备两个）
 
-`binary_sensor.设备名_in_geofence`：设备类别 `presence`，是否在任意围栏内。
+- `binary_sensor.设备名_in_geofence`：设备类别 `presence`，是否在任意围栏内。
+- `binary_sensor.设备名_ignition`：设备类别 `power`，发动机是否运转。
+  取 `ignition` 为 true，或 `engine_state` 非 0（`1` 启动中 / `3` 运转）时为 on；
+  附带原始 `ignition`、`engine_state` 属性。
 
 ### sensor（每设备 5 个固定 + 动态属性）
 
@@ -354,6 +359,7 @@ logger:
 6. **清理未使用导入**：移除 `coordinator.py` 中未使用的 `get_first_geofence` 与 `async_get_clientsession`。
 7. **文档格式修复**：README 中多余代码块标记导致章节无法渲染，已修正。
 8. **元数据完善**：`manifest.json` 补充 `integration_type`、`issue_tracker`，修正 `codeowners`，版本升至 2.2.3。
+9. **2.3.0 车辆点火适配**：`motion` 属性在缺失时回退到 `ignition` / `engine_state`；新增 `binary_sensor.设备名_ignition`（`power`）实体，兼容按点火切行程的 Traccar 服务端配置。
 
 ---
 
