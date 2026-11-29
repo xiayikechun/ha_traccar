@@ -15,6 +15,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .const import DOMAIN
 from .coordinator import TraccarServerCoordinator
 from .entity import TraccarServerEntity
+from .helpers import as_bool
 
 
 async def async_setup_entry(
@@ -96,10 +97,7 @@ class TraccarIgnitionBinarySensor(TraccarServerEntity, BinarySensorEntity):
     @property
     def is_on(self) -> bool:
         attrs = self.traccar_position.get("attributes") or {}
-        return bool(
-            attrs.get("ignition")
-            or (attrs.get("engine_state", 0) or 0) != 0
-        )
+        return as_bool(attrs.get("ignition")) or as_bool(attrs.get("engine_state"))
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:

@@ -25,3 +25,20 @@ def get_geofences(
     if not target:
         return []
     return [gf for gf in geofences if gf["id"] in target]
+
+
+def as_bool(value: object) -> bool:
+    """安全地把 Traccar 属性转成 bool。
+
+    兼容布尔、0/1 数值，以及 "true"/"false"、"1"/"0" 字符串。
+    直接 bool("false") 会得到 True，这对其他厂商设备是隐患。
+    """
+    if value is None:
+        return False
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        return value != 0
+    if isinstance(value, str):
+        return value.strip().lower() in ("true", "1", "yes", "on")
+    return bool(value)

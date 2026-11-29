@@ -360,6 +360,7 @@ logger:
 7. **文档格式修复**：README 中多余代码块标记导致章节无法渲染，已修正。
 8. **元数据完善**：`manifest.json` 补充 `integration_type`、`issue_tracker`，修正 `codeowners`，版本升至 2.2.3。
 9. **2.3.0 车辆点火适配**：`motion` 属性在缺失时回退到 `ignition` / `engine_state`；新增 `binary_sensor.设备名_ignition`（`power`）实体，兼容按点火切行程的 Traccar 服务端配置。
+10. **布尔值兼容**：新增 `as_bool()` 助手，支持布尔、0/1 数值及 `"true"` / `"false"` 字符串，避免其他厂商设备上报字符串 `"false"` 时被误判为 true。
 
 ---
 

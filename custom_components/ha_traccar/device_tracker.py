@@ -24,6 +24,7 @@ from .const import (
 )
 from .coordinator import TraccarServerCoordinator
 from .entity import TraccarServerEntity
+from .helpers import as_bool
 
 
 # ============================================================
@@ -234,10 +235,10 @@ class TraccarServerDeviceTracker(TraccarServerEntity, TrackerEntity):
             ATTR_CATEGORY: self.traccar_device["category"],
             # 服务端开了 report.trip.useIgnition 后行程看 ignition，motion
             # 属性未必置位。回退顺序：motion -> ignition -> engine_state。
-            ATTR_MOTION: bool(
-                attrs.get("motion")
-                or attrs.get("ignition")
-                or (attrs.get("engine_state", 0) or 0) != 0
+            ATTR_MOTION: (
+                as_bool(attrs.get("motion"))
+                or as_bool(attrs.get("ignition"))
+                or as_bool(attrs.get("engine_state"))
             ),
             ATTR_TRACCAR_ID: self.traccar_device["id"],
             ATTR_TRACKER: DOMAIN,
