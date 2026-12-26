@@ -49,7 +49,7 @@ class TraccarInGeofenceBinarySensor(TraccarServerEntity, BinarySensorEntity):
     def __init__(self, coordinator: TraccarServerCoordinator, device: dict) -> None:
         super().__init__(coordinator, device)
         self._attr_unique_id = f"{self._device_id}_in_geofence"
-        self._attr_name = f"{device['name']} 在围栏内"
+        self._attr_name = f"{self._display_name} 在围栏内"
 
     @property
     def entity_id(self) -> str:
@@ -83,7 +83,7 @@ class TraccarIgnitionBinarySensor(TraccarServerEntity, BinarySensorEntity):
     def __init__(self, coordinator: TraccarServerCoordinator, device: dict) -> None:
         super().__init__(coordinator, device)
         self._attr_unique_id = f"{self._device_id}_ignition"
-        self._attr_name = f"{device['name']} 点火"
+        self._attr_name = f"{self._display_name} 点火"
 
     @property
     def entity_id(self) -> str:

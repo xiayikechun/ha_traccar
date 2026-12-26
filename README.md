@@ -292,6 +292,16 @@ target:
 
 实体 ID 在平台加载时被显式设置。**手动改过的实体 ID 在重载后可能被覆盖**。如需长期自定义，建议修改 Traccar 中的设备名称后重载。另外设备名重复会导致实体 ID 冲突，请保证 Traccar 设备名唯一。
 
+### 中文显示名称（`i18n_zh.py`）
+
+显示名（`friendly_name` 与设备名）与 `entity_id` **相互独立**：
+
+- `entity_id` 始终按 Traccar 设备名生成 ASCII slug（如 `device_tracker.003`），**不受中文映射影响**，不会产生非法实体 ID，也不影响现有自动化与仪表板引用；
+- `i18n_zh.py` 里的 `DEVICE_DISPLAY_NAMES` 把设备 `uniqueId` 映射为中文显示名（默认 `003 → 缤越新`）；
+- `ATTRIBUTE_DISPLAY_NAMES` 把 `position.attributes` 字段映射为中文（如 `batteryLevel → 电池电量`、`engine_state → 发动机状态`、`win_lf → 左前车窗`），未配置的字段回退为原始 key；
+- 固定实体沿用中文后缀（围栏 / 海拔 / 地址 / 车机里程 / 本次里程 / 在围栏内 / 点火）；
+- 新增设备或字段时，只需在 `i18n_zh.py` 中追加一行映射，重载集成后生效。
+
 ---
 
 ## 依赖与兼容性
@@ -361,6 +371,7 @@ logger:
 8. **元数据完善**：`manifest.json` 补充 `integration_type`、`issue_tracker`，修正 `codeowners`，版本升至 2.2.3。
 9. **2.3.0 车辆点火适配**：`motion` 属性在缺失时回退到 `ignition` / `engine_state`；新增 `binary_sensor.设备名_ignition`（`power`）实体，兼容按点火切行程的 Traccar 服务端配置。
 10. **布尔值兼容**：新增 `as_bool()` 助手，支持布尔、0/1 数值及 `"true"` / `"false"` 字符串，避免其他厂商设备上报字符串 `"false"` 时被误判为 true。
+11. **2.4.0 中文显示名**：新增 `i18n_zh.py`，把设备名与动态属性字段映射为中文显示名（`friendly_name` / 设备名），`entity_id` 仍保持 ASCII 不变；固定实体后缀统一走 `self._display_name`。
 
 ---
 

@@ -9,6 +9,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
 from .coordinator import TraccarServerCoordinator
+from .i18n_zh import device_display_name
 
 
 class TraccarServerEntity(CoordinatorEntity[TraccarServerCoordinator]):
@@ -24,12 +25,14 @@ class TraccarServerEntity(CoordinatorEntity[TraccarServerCoordinator]):
         """Initialize the ha_traccar entity."""
         super().__init__(coordinator)
         self.device_id = device["id"]
+        self._display_name = device_display_name(device)
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, device["uniqueId"])},
             model=device["model"],
-            name=device["name"],
+            name=self._display_name,
         )
         self._device_id = device["uniqueId"]
+        # entity_id 生成继续使用 Traccar 原始设备名（ASCII slug，保持合法与稳定）
         self._device_name = device["name"]
 
     @property

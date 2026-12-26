@@ -17,6 +17,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .const import DOMAIN, LOGGER
 from .coordinator import TraccarServerCoordinator
 from .entity import TraccarServerEntity
+from .i18n_zh import attribute_display_name
 
 
 # ============================================================
@@ -136,7 +137,7 @@ class TraccarAttributeSensor(TraccarServerEntity, SensorEntity):
         super().__init__(coordinator, device)
         self._attribute_key = attribute_key
         self._attr_unique_id = f"{self._device_id}_attr_{attribute_key}"
-        self._attr_name = f"{device['name']} {attribute_key}"
+        self._attr_name = f"{self._display_name} {attribute_display_name(attribute_key)}"
         self._attr_entity_registry_enabled_default = (
             attribute_key in DEFAULT_ENABLED_ATTRIBUTES
         )
@@ -180,7 +181,7 @@ class TraccarGeofenceSensor(TraccarServerEntity, SensorEntity):
     def __init__(self, coordinator, device):
         super().__init__(coordinator, device)
         self._attr_unique_id = f"{self._device_id}_geofence"
-        self._attr_name = f"{device['name']} 围栏"
+        self._attr_name = f"{self._display_name} 围栏"
 
     @property
     def entity_id(self):
@@ -216,7 +217,7 @@ class TraccarTotalDistanceSensor(TraccarServerEntity, SensorEntity):
     def __init__(self, coordinator, device):
         super().__init__(coordinator, device)
         self._attr_unique_id = f"{self._device_id}_total_distance"
-        self._attr_name = f"{device['name']} 车机里程"
+        self._attr_name = f"{self._display_name} 车机里程"
 
     @property
     def entity_id(self):
@@ -241,7 +242,7 @@ class TraccarTripDistanceSensor(TraccarServerEntity, SensorEntity):
     def __init__(self, coordinator, device):
         super().__init__(coordinator, device)
         self._attr_unique_id = f"{self._device_id}_trip_distance"
-        self._attr_name = f"{device['name']} 本次里程"
+        self._attr_name = f"{self._display_name} 本次里程"
 
     @property
     def entity_id(self):
@@ -266,7 +267,7 @@ class TraccarAltitudeSensor(TraccarServerEntity, SensorEntity):
     def __init__(self, coordinator, device):
         super().__init__(coordinator, device)
         self._attr_unique_id = f"{self._device_id}_altitude"
-        self._attr_name = f"{device['name']} 海拔"
+        self._attr_name = f"{self._display_name} 海拔"
 
     @property
     def entity_id(self):
@@ -288,7 +289,7 @@ class TraccarAddressSensor(TraccarServerEntity, SensorEntity):
     def __init__(self, coordinator, device):
         super().__init__(coordinator, device)
         self._attr_unique_id = f"{self._device_id}_address"
-        self._attr_name = f"{device['name']} 地址"
+        self._attr_name = f"{self._display_name} 地址"
 
     @property
     def entity_id(self):

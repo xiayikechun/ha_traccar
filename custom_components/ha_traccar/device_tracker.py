@@ -169,7 +169,7 @@ class TraccarServerDeviceTracker(TraccarServerEntity, TrackerEntity):
 
     def __init__(self, coordinator: TraccarServerCoordinator, device: dict) -> None:
         super().__init__(coordinator, device)
-        self._attr_name = device["name"]
+        self._attr_name = self._display_name
         self._attr_unique_id = self._device_id
 
     @property
