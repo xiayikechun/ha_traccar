@@ -68,6 +68,10 @@ ATTRIBUTE_DISPLAY_NAMES: dict[str, str] = {
     "win_rr": "右后车窗",
     "stale_groups": "残留帧提示",
     "can_speed": "CAN车速",
+    "win_act": "四窗动作",
+    "win_act_txt": "四窗动作说明",
+    "daynight": "日夜模式",
+    "dvr": "行车记录仪",
 }
 
 

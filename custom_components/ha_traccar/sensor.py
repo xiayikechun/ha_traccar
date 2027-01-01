@@ -36,6 +36,11 @@ DEFAULT_ENABLED_ATTRIBUTES: set[str] = {
     "rpm", "temp", "temperature", "adc1", "adc2",
     # IO
     "in1", "in2", "in3", "in4", "out1", "out2", "out3", "out4",
+    # VehicleTraccar APK 车况（2.3 起默认全量上报）
+    "engine_state", "acc_state", "range_km", "hvac", "daynight", "dvr",
+    "win_lf", "win_rf", "win_lr", "win_rr", "win_act", "win_act_txt",
+    "fuel_low", "oil_press", "brake_fault", "esc_fault", "tpms",
+    "can_speed", "car_time", "clock_skew", "stale_groups",
 }
 
 
